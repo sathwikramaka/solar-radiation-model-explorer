@@ -13,6 +13,7 @@ authors:
   - name: "Gayatri"
   - name: "Gopal"
 repository-code: "https://github.com/sathwikramaka/solar-radiation-model-explorer"
+license: MIT
 date-released: 2026-10-02
 keywords:
   - "solar radiation"
