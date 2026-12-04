@@ -90,79 +90,79 @@ The date spans above are not claims of complete daily coverage. See [`results/qc
 
 The supplied primary study, Karale, Misra, Ghosh & Latwal (2026), *Seasonal and regional evaluation of sixteen temperature-based solar radiation models for India using a Global Performance Indicator*, states Eq. 5 on p. 5 as:
 
-\[
+```math
 R_{s,AP}=\left(a+b\frac{n}{N}\right)R_a,
 \qquad a=0.25,\quad b=0.50.
-\]
+```
 
-Here, (R_{s,AP}) is the reference global solar radiation (MJ m⁻² day⁻¹), (n) is actual bright sunshine duration (hours), (N=24\omega_s/\pi) is maximum possible sunshine duration (hours), and (R_a) is extraterrestrial radiation (MJ m⁻² day⁻¹). The station latitude and day of year determine (N) and (R_a). The paper does not use Tmin/Tmax in this reference equation. Only days with (0\le n\le N) receive a reference value.
+Here, $`R_{s,AP}`$ is the reference global solar radiation (MJ m⁻² day⁻¹), $`n`$ is actual bright sunshine duration (hours), $`N=24\omega_s/\pi`$ is maximum possible sunshine duration (hours), and $`R_a`$ is extraterrestrial radiation (MJ m⁻² day⁻¹). The station latitude and day of year determine $`N`$ and $`R_a`$. The paper does not use Tmin/Tmax in this reference equation. Only days with $`0\le n\le N`$ receive a reference value.
 
-Solar geometry follows the supplied primary paper, Eq. 2–4, p. 5. The paper prints the Earth–Sun distance factor as (d_r=1+0.003\cos(2\pi J/365)). That is a typo: the factor varies by about ±3.3 % over the year, and FAO-56 Eq. 23 (Allen et al., 1998), the source of Eq. 1–4, uses 0.033. The supplied references agree: Sarkar (2016) uses 0.033, and Tripathy et al. (2008) and Almorox et al. (2013) use 0.034. The primary results use 0.033; the printed 0.003 is a sensitivity case. The implementation uses (G_{sc}=0.0820) MJ m⁻² min⁻¹ with the standard 24×60 conversion; the supplied paper appears to mislabel this constant's unit.
+Solar geometry follows the supplied primary paper, Eq. 2–4, p. 5. The paper prints the Earth–Sun distance factor as $`d_r=1+0.003\cos(2\pi J/365)`$. That is a typo: the factor varies by about ±3.3 % over the year, and FAO-56 Eq. 23 (Allen et al., 1998), the source of Eq. 1–4, uses 0.033. The supplied references agree: Sarkar (2016) uses 0.033, and Tripathy et al. (2008) and Almorox et al. (2013) use 0.034. The primary results use 0.033; the printed 0.003 is a sensitivity case. The implementation uses $`G_{sc}=0.0820`$ MJ m⁻² min⁻¹ with the standard 24×60 conversion; the supplied paper appears to mislabel this constant's unit.
 
 </details>
 
 <details>
 <summary><b>The 16 models (equations and assumptions)</b></summary>
 
-All (R_s) outputs are treated as MJ m⁻² day⁻¹. (\Delta T=T_{max}-T_{min}), (T=(T_{max}+T_{min})/2), and (R_a) is extraterrestrial radiation. The equations below follow Karale et al. (2026), Table 2, pp. 7–8. Input requirements, source, units and interpretation notes are in the registry CSV.
+All $`R_s`$ outputs are treated as MJ m⁻² day⁻¹. $`\Delta T=T_{max}-T_{min}`$, $`T=(T_{max}+T_{min})/2`$, and $`R_a`$ is extraterrestrial radiation. The equations below follow Karale et al. (2026), Table 2, pp. 7–8. Input requirements, source, units and interpretation notes are in the registry CSV.
 
 | ID | Equation |
 |---|---|
-| M1 | (0.16\sqrt{\Delta T}\,R_a) |
-| M2 | (3.6(1.29+0.3626\Delta T)) **(unit conversion assumption)** |
-| M3 | (0.3124\Delta T^{0.2942}R_a) |
-| M4 | ((0.7730-0.0296\Delta T+0.0016\Delta T^2)R_a) |
-| M5 | ((0.2063+0.1801\ln\Delta T)R_a) |
-| M6 | ((0.3040+0.1008\sqrt{\Delta T})R_a) |
-| M7 | ((0.2889+0.1562T_{max}/T_{min})R_a) |
-| M8 | ((1.7217-1.691\Theta)R_a, \Theta=T_{min}/T_{max}) **(interpretation assumption)** |
-| M9 | ((0.28\ln\Delta T+0.15)R_a) **(as printed; implausible output)** |
-| M10 | (-4.46+0.477R_a-0.226T) **(as printed; implausible output)** |
-| M11 | ((0.4610+0.0029\Delta T)R_a) |
-| M12 | ((0.5290+0.0516T_{min}/T_{max})R_a) |
-| M13 | ((0.206590+0.026851T_{max}-0.024184T_{min})R_a) |
-| M14 | ((0.85235-0.00997T)R_a) |
-| M15 | ((0.236+0.106\sqrt{\Delta T})R_a) |
-| M16 | ((0.00185\Delta T^2-0.0433\Delta T+0.4023)\sqrt{\Delta T}\,R_a) **(original Samani form; √ΔT restored)** |
+| M1 | $`0.16\sqrt{\Delta T}\,R_a`$ |
+| M2 | $`3.6(1.29+0.3626\Delta T)`$ **(unit conversion assumption)** |
+| M3 | $`0.3124\Delta T^{0.2942}R_a`$ |
+| M4 | $`(0.7730-0.0296\Delta T+0.0016\Delta T^2)R_a`$ |
+| M5 | $`(0.2063+0.1801\ln\Delta T)R_a`$ |
+| M6 | $`(0.3040+0.1008\sqrt{\Delta T})R_a`$ |
+| M7 | $`(0.2889+0.1562T_{max}/T_{min})R_a`$ |
+| M8 | $`(1.7217-1.691\Theta)R_a, \Theta=T_{min}/T_{max}`$ **(interpretation assumption)** |
+| M9 | $`(0.28\ln\Delta T+0.15)R_a`$ **(as printed; implausible output)** |
+| M10 | $`-4.46+0.477R_a-0.226T`$ **(as printed; implausible output)** |
+| M11 | $`(0.4610+0.0029\Delta T)R_a`$ |
+| M12 | $`(0.5290+0.0516T_{min}/T_{max})R_a`$ |
+| M13 | $`(0.206590+0.026851T_{max}-0.024184T_{min})R_a`$ |
+| M14 | $`(0.85235-0.00997T)R_a`$ |
+| M15 | $`(0.236+0.106\sqrt{\Delta T})R_a`$ |
+| M16 | $`(0.00185\Delta T^2-0.0433\Delta T+0.4023)\sqrt{\Delta T}\,R_a`$ **(original Samani form; √ΔT restored)** |
 
-Primary Table 2 prints M2 as (H=1.29+0.3626\Delta T) without units; a supplied secondary companion instead writes it as (H/H_0). The sources do not establish the factor 3.6, which is retained only as an implementation assumption and compared with no conversion in the sensitivity analysis. M8's (\Theta) is undefined in the primary table and the original Falayi equation is not included in the supplied papers; the implementation uses (T_{min}/T_{max}) by analogy with M12, explicitly as an assumption. Table 2 prints M16 as only the KT polynomial; the original Samani (2000) model is (R_s=K_T R_a\sqrt{\Delta T}), as given with the same coefficients in the supplied Almorox et al. (2013), Eq. 9. Without (\sqrt{\Delta T}) the model averages (R_s/R_a\approx0.19) against about 0.59 for the reference (MBE about −14 MJ m⁻² d⁻¹), so the original form is used and the printed form is a sensitivity case. M9 and M10 are kept as printed, but their outputs are physically implausible: M9 exceeds the clear-sky limit (R_s/R_a\approx0.75) whenever (\Delta T>8.6) °C, and M10 averages (R_s/R_a\approx0.15). Their coefficients could not be checked against Chen et al. (2004) and Ertekin & Yaldiz (1999). These points require confirmation from the original cited papers/research group.
+Primary Table 2 prints M2 as $`H=1.29+0.3626\Delta T`$ without units; a supplied secondary companion instead writes it as (H/H_0). The sources do not establish the factor 3.6, which is retained only as an implementation assumption and compared with no conversion in the sensitivity analysis. M8's $`\Theta`$ is undefined in the primary table and the original Falayi equation is not included in the supplied papers; the implementation uses $`T_{min}/T_{max}`$ by analogy with M12, explicitly as an assumption. Table 2 prints M16 as only the KT polynomial; the original Samani (2000) model is $`R_s=K_T R_a\sqrt{\Delta T}`$, as given with the same coefficients in the supplied Almorox et al. (2013), Eq. 9. Without $`\sqrt{\Delta T}`$ the model averages $`R_s/R_a\approx0.19`$ against about 0.59 for the reference (MBE about −14 MJ m⁻² d⁻¹), so the original form is used and the printed form is a sensitivity case. M9 and M10 are kept as printed, but their outputs are physically implausible: M9 exceeds the clear-sky limit $`R_s/R_a\approx0.75`$ whenever $`\Delta T>8.6`$ °C, and M10 averages $`R_s/R_a\approx0.15`$. Their coefficients could not be checked against Chen et al. (2004) and Ertekin & Yaldiz (1999). These points require confirmation from the original cited papers/research group.
 
 </details>
 
 <details>
 <summary><b>Inclusion rules and data quality</b></summary>
 
-A daily row contributes to a station-period only when both temperatures and sunshine are present, (T_{max}>T_{min}), (0\le n\le N), and all 16 model outputs are finite. No minimum station-year completeness threshold is imposed. Each station-period requires at least 30 valid daily rows; the minimum is met for every reported cell. Excluded rows remain visible with reasons in `results/final/daily_predictions.csv`.
+A daily row contributes to a station-period only when both temperatures and sunshine are present, $`T_{max}>T_{min}`$, $`0\le n\le N`$, and all 16 model outputs are finite. No minimum station-year completeness threshold is imposed. Each station-period requires at least 30 valid daily rows; the minimum is met for every reported cell. Excluded rows remain visible with reasons in `results/final/daily_predictions.csv`.
 
-No station-year completeness filter is imposed. Zero-sunshine days are kept as observed. They fall mainly in the monsoon, but Amreli has 38 dry-season zero-sunshine days with ΔT > 12 °C that may be missing values recorded as 0; they are about 0.3 % of its days. Amreli's one SSH value of 108 h is excluded by the (n\le N) rule. Potential date shifts or systematic sunshine-record errors that are not detectable through these row-level rules remain a limitation and need confirmation from the data provider or research group.
+No station-year completeness filter is imposed. Zero-sunshine days are kept as observed. They fall mainly in the monsoon, but Amreli has 38 dry-season zero-sunshine days with ΔT > 12 °C that may be missing values recorded as 0; they are about 0.3 % of its days. Amreli's one SSH value of 108 h is excluded by the $`n\le N`$ rule. Potential date shifts or systematic sunshine-record errors that are not detectable through these row-level rules remain a limitation and need confirmation from the data provider or research group.
 
 </details>
 
 <details>
 <summary><b>Evaluation metrics</b></summary>
 
-For daily model estimate (P_i) and reference (O_i), calculated within each station and period:
+For daily model estimate $`P_i`$ and reference $`O_i`$, calculated within each station and period:
 
-- **RMSE** (=\sqrt{\frac1n\sum(P_i-O_i)^2}); lower is better.
-- **MAE** (=\frac1n\sum|P_i-O_i|); lower is better.
-- **MBE** (=\frac1n\sum(P_i-O_i)); positive values indicate overestimation, negative values underestimation, and zero is ideal.
-- **R²** (=r^2=\left(\frac{\sum(P_i-\bar P)(O_i-\bar O)}{\sqrt{\sum(P_i-\bar P)^2\sum(O_i-\bar O)^2}}\right)^2), the coefficient of determination; always 0–1, higher is better. The paper prints (1-SSE/SST), but its Table 4 values are r²: Bhubaneswar annual M-5 has R² = 0.40 with RMSE 5.28 and MBE −3.75, which (1-SSE/SST) cannot give. (1-SSE/SST) turns negative for any strongly biased model and is reported only as a sensitivity. The supplied Almorox et al. (2013) and Sarkar (2016) also print (1-SSE/SST), but for locally calibrated models with near-zero bias, where it is close to r²; the models here are uncalibrated.
+- **RMSE** $`=\sqrt{\frac1n\sum(P_i-O_i)^2}`$; lower is better.
+- **MAE** $`=\frac1n\sum|P_i-O_i|`$; lower is better.
+- **MBE** $`=\frac1n\sum(P_i-O_i)`$; positive values indicate overestimation, negative values underestimation, and zero is ideal.
+- **R²** $`=r^2=\left(\frac{\sum(P_i-\bar P)(O_i-\bar O)}{\sqrt{\sum(P_i-\bar P)^2\sum(O_i-\bar O)^2}}\right)^2`$, the coefficient of determination; always 0–1, higher is better. The paper prints (1-SSE/SST), but its Table 4 values are r²: Bhubaneswar annual M-5 has R² = 0.40 with RMSE 5.28 and MBE −3.75, which (1-SSE/SST) cannot give. (1-SSE/SST) turns negative for any strongly biased model and is reported only as a sensitivity. The supplied Almorox et al. (2013) and Sarkar (2016) also print (1-SSE/SST), but for locally calibrated models with near-zero bias, where it is close to r²; the models here are uncalibrated.
 
 </details>
 
 <details>
 <summary><b>GPI and ranking method</b></summary>
 
-Karale et al. (2026), §2.3.1 and Table 3 (p. 8), first min–max scales each indicator across the 16 models in each station-period: (y_{ij}=(x_{ij}-\min x_j)/(\max x_j-\min x_j)). It then computes
+Karale et al. (2026), §2.3.1 and Table 3 (p. 8), first min–max scales each indicator across the 16 models in each station-period: $`y_{ij}=(x_{ij}-\min x_j)/(\max x_j-\min x_j)`$. It then computes
 
-\[
+```math
 GPI_i=\sum_j\alpha_j(\tilde y_j-y_{ij}),\qquad
 \alpha_{R^2}=-1,\quad\alpha_{RMSE}=\alpha_{MAE}=\alpha_{MBE}=+1,
-\]
+```
 
-where (\tilde y_j) is the median scaled value. MBE is scaled as (|MBE|), because Table 3 gives its ideal value as 0. This is the paper's unweighted sum; no additional weights are used. Rank is descending GPI. GPI values are rounded to 10 decimal places for ranking; tied models share the best rank (`min` rank), so a Top 3 can contain more than three models in a tie. A constant indicator has a zero contribution rather than producing a division-by-zero result.
+where $`\tilde y_j`$ is the median scaled value. MBE is scaled as $`|MBE|`$, because Table 3 gives its ideal value as 0. This is the paper's unweighted sum; no additional weights are used. Rank is descending GPI. GPI values are rounded to 10 decimal places for ranking; tied models share the best rank (`min` rank), so a Top 3 can contain more than three models in a tie. A constant indicator has a zero contribution rather than producing a division-by-zero result.
 
-Applying the (+1) direction to signed MBE would reward the most negative bias: M10, with MBE ≈ −14 MJ m⁻² d⁻¹, would score best on bias. The primary results therefore use (|MBE|); the tables still report signed MBE, so its sign shows over- or underestimation. `results/validation/sensitivity_analysis.csv` reports the printed alternatives: signed MBE, (1-SSE/SST), M2 without ×3.6, M16 without (\sqrt{\Delta T}), and d_r=0.003.
+Applying the $`+1`$ direction to signed MBE would reward the most negative bias: M10, with MBE ≈ −14 MJ m⁻² d⁻¹, would score best on bias. The primary results therefore use $`|MBE|`$; the tables still report signed MBE, so its sign shows over- or underestimation. `results/validation/sensitivity_analysis.csv` reports the printed alternatives: signed MBE, (1-SSE/SST), M2 without ×3.6, M16 without $`\sqrt{\Delta T}`$, and d_r=0.003.
 
 Negative values that remain are expected. MBE is negative when a model underestimates. GPI is negative when a model is worse than the median model.
 
