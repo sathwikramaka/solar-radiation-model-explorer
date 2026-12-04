@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Solar Radiation Model Explorer: Gujarat"
+abstract: "Comparative evaluation of 16 published temperature-based models for daily global solar radiation at three IMD stations in Gujarat (1985-2025), ranked by a Global Performance Indicator for annual and four seasonal periods."
+authors:
+  - family-names: "Ramaka"
+    given-names: "Sathwik"
+  - family-names: "Yaswanthi"
+    given-names: "Kadiri"
+  - name: "Het"
+  - name: "Shreya"
+  - name: "Gayatri"
+  - name: "Gopal"
+repository-code: "https://github.com/sathwikramaka/solar-radiation-model-explorer"
+date-released: 2026-10-02
+keywords:
+  - "solar radiation"
+  - "temperature-based models"
+  - "Global Performance Indicator"
+  - "IMD"
+  - "Gujarat"
+  - "model evaluation"
