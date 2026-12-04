@@ -199,8 +199,6 @@ results/model_registry.csv            model definitions (generated)
 figures/final/                        published figures
 dashboard/                            Streamlit explorer + tests
 Research_References/                  source papers
-presentation/                         slide deck (HTML)
-report/                               project report (Word and PDF)
 ```
 
 </details>
