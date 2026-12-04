@@ -198,7 +198,6 @@ results/validation/                   checks, sensitivity, output hashes
 results/model_registry.csv            model definitions (generated)
 figures/final/                        published figures
 dashboard/                            Streamlit explorer + tests
-Research_References/                  source papers
 ```
 
 </details>
@@ -209,9 +208,9 @@ The reference radiation is itself a model (Ångström–Prescott with fixed a = 
 
 ## 📚 Research source
 
-Karale, M., Misra, A. K., Ghosh, K. & Latwal, A. (2026). *Seasonal and regional evaluation of sixteen temperature-based solar radiation models for India using a Global Performance Indicator*. Research Square preprint v1, DOI: 10.21203/rs.3.rs-8639991/v1. The supplied PDF is `Research_References/1. Seasonal_and_regional_evaluation_of_sixteen_temper.pdf`.
+Karale, M., Misra, A. K., Ghosh, K. & Latwal, A. (2026). *Seasonal and regional evaluation of sixteen temperature-based solar radiation models for India using a Global Performance Indicator*. Research Square preprint v1, DOI: 10.21203/rs.3.rs-8639991/v1.
 
-Other supplied research papers are preserved in `Research_References/`; they were reviewed as context and are not silently treated as substitutes for definitions absent from the main study.
+The source papers are not redistributed in this repository; use the DOI above to obtain the study.
 
 ## 👥 Team
 

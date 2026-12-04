@@ -14,3 +14,8 @@ Thumbs.db
 
 data/raw_imd/
 results/final/daily_predictions.csv
+
+# Personal coursework documents and third-party papers: kept local, not in Git
+presentation/
+report/
+Research_References/
