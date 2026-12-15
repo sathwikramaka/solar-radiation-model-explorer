@@ -9,6 +9,7 @@
 [![Results](https://img.shields.io/badge/Result_tables-Browse-00ff88?style=for-the-badge&logo=databricks&logoColor=white)](results/final)
 [![Dashboard](https://img.shields.io/badge/Dashboard-Run_locally-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](dashboard)
 
+[![tests](https://github.com/sathwikramaka/solar-radiation-model-explorer/actions/workflows/tests.yml/badge.svg)](https://github.com/sathwikramaka/solar-radiation-model-explorer/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white)
