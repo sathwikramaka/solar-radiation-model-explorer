@@ -5,6 +5,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from engine.config import DISTRICTS, LATITUDE, MODELS, PERIODS
 from engine.pipeline import prepare_days, evaluate_all_periods, top3
@@ -12,6 +13,11 @@ from ui.pages import load_official_results
 
 PROJECT = Path(__file__).resolve().parents[2]
 RESULTS = PROJECT / "results" / "final"
+RAW = PROJECT / "data" / "raw_imd"
+needs_raw = pytest.mark.skipif(
+    not all((RAW / f"{s.upper()}.csv").exists() for s in DISTRICTS),
+    reason="IMD raw files are kept local (not redistributed); put them in data/raw_imd/ to run",
+)
 
 
 def load_station(station):
@@ -30,6 +36,7 @@ def test_fixed_study_design():
     assert PERIODS == ["Annual", "Winter", "Pre-Monsoon", "Monsoon", "Post-Monsoon"]
 
 
+@needs_raw
 def test_source_coverage_and_valid_rows():
     expected = {"Ahmedabad": (1985, 2025, 14802), "Amreli": (1985, 2025, 14718), "Okha": (1985, 2025, 14474)}
     for station in DISTRICTS:
@@ -42,6 +49,7 @@ def test_source_coverage_and_valid_rows():
         assert np.isfinite(days.loc[days.used, "Rs_AP"]).all()
 
 
+@needs_raw
 def test_notebook_exported_metrics_registry_and_hashes():
     """Validate the notebook's exported source of truth, not the deferred app engine."""
     metrics = pd.read_csv(RESULTS / "all_metrics.csv")
@@ -90,6 +98,7 @@ def test_top3_and_wide_rank_table_have_all_stations_and_periods():
     assert not ranks[PERIODS].isna().any().any()
 
 
+@needs_raw
 def test_engine_reproduces_notebook_metrics():
     """Engine and notebook must share geometry, models, R2 = r^2 and the |MBE| GPI."""
     official = pd.read_csv(RESULTS / "all_metrics.csv").set_index(["station", "period", "model"]).sort_index()
@@ -105,6 +114,7 @@ def test_engine_reproduces_notebook_metrics():
         assert mine["rank"].astype(int).equals(expected["rank"].astype(int)), station
 
 
+@needs_raw
 def test_repeated_run_is_rank_reproducible():
     station = "Ahmedabad"
     days = prepare_days(load_station(station), LATITUDE[station])

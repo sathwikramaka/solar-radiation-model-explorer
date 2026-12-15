@@ -1,0 +1,25 @@
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: dashboard/requirements*.txt
+
+      - name: Install
+        run: pip install -r requirements-dev.txt
+
+      # Tests that need the IMD raw files skip here: those files are kept local.
+      - name: Run pytest
+        run: pytest -v
