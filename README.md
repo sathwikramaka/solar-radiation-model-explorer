@@ -221,7 +221,7 @@ Group project
 |---|---|
 | **Sathwik Ramaka** | [LinkedIn](https://www.linkedin.com/in/sathwikramaka/) · [GitHub](https://github.com/sathwikramaka) |
 | **Kadiri Yaswanthi** | [LinkedIn](https://www.linkedin.com/in/kadiri-yaswanthi-9a632b204/) · [GitHub](https://github.com/YASWANTHI2410) |
-| **Het** | — |
-| **Shreya** | — |
-| **Gayatri** | — |
-| **Gopal** | — |
+| **Gayatri Latke** | [LinkedIn](https://www.linkedin.com/in/gayatri-latke-003125370/) |
+| **Gopal Patidar** | [LinkedIn](https://www.linkedin.com/in/gopal-patidar-64811a386/) |
+| **Vurum Jhaana Sreya** | [LinkedIn](https://www.linkedin.com/in/vurum-jhaana-sreya-30b376274/) |
+| **Kolacha Het** | [LinkedIn](https://www.linkedin.com/in/kolachahet/) |
