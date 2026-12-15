@@ -7,7 +7,7 @@
 
 [![Notebook](https://img.shields.io/badge/Analysis_notebook-Open-00d4ff?style=for-the-badge&logo=jupyter&logoColor=white)](code/solar_radiation_analysis.ipynb)
 [![Results](https://img.shields.io/badge/Result_tables-Browse-00ff88?style=for-the-badge&logo=databricks&logoColor=white)](results/final)
-[![Dashboard](https://img.shields.io/badge/Dashboard-Run_locally-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](dashboard)
+[![Live app](https://img.shields.io/badge/Live_app-Open-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://solar-radiation-model-explorer.streamlit.app)
 
 [![tests](https://github.com/sathwikramaka/solar-radiation-model-explorer/actions/workflows/tests.yml/badge.svg)](https://github.com/sathwikramaka/solar-radiation-model-explorer/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python_3.11+-3776AB?logo=python&logoColor=white)
@@ -43,7 +43,7 @@
 - **Seasonal, not just annual** — Winter, Pre-Monsoon, Monsoon and Post-Monsoon ranked separately at each station, because the best model changes with the season.
 - **Nothing filled or patched** — raw IMD rows are kept as delivered; excluded days stay visible with a reason.
 - **Reproducible end to end** — one notebook regenerates every table and figure; SHA-256 hashes and structural checks are exported with the results.
-- **Use it on your own station** — the Streamlit dashboard runs the same 16 models on an uploaded file, kept separate from the official results.
+- **Use it on your own station** — the [live Streamlit app](https://solar-radiation-model-explorer.streamlit.app) runs the same 16 models on an uploaded file, kept separate from the official results.
 
 ## 🛰️ Data
 
@@ -66,7 +66,7 @@ python -m pip install -r requirements.txt
 | Want to… | Do this |
 |---|---|
 | Reproduce the study | Put the three authorised IMD files in `data/raw_imd/`, open `code/solar_radiation_analysis.ipynb`, **Kernel → Restart and Run All** |
-| Explore the results | `cd dashboard && pip install -r requirements.txt && streamlit run app.py` |
+| Explore the results | [Open the live app](https://solar-radiation-model-explorer.streamlit.app), or locally: `cd dashboard && pip install -r requirements.txt && streamlit run app.py` |
 | Run the dashboard tests | `cd dashboard && pip install -r requirements-dev.txt && pytest` |
 
 The raw station files and `results/final/daily_predictions.csv` are not in Git, because redistribution permission for the IMD data has not been confirmed. All aggregate results and figures are.
